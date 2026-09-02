@@ -21,4 +21,5 @@ router.post('/signature', cloudinaryValidators.getSignatureValidator, getSignatu
  * Route to delete an asset from Cloudinary.
  */
 router.post('/delete', cloudinaryValidators.deleteAssetValidator, deleteAsset);
+
 export default router;

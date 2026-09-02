@@ -6,7 +6,7 @@ import { getOrSetCache, clearCache } from "../utils/cache.js";
 import {
   STRIPE_SECRET_KEY,
   PAYMENT_ENDPOINT_SECRET,
-  BASE_URL2
+  BASE_CUSTOMER_URL
 } from "../config/env.js";
 
 import {
@@ -147,8 +147,8 @@ export const createBidPaymentSession = asyncHandler(async (req, res) => {
         userId: userId.toString()
       }
     },
-    success_url: `${BASE_URL2}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${BASE_URL2}/payment-cancelled`,
+    success_url: `${BASE_CUSTOMER_URL}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${BASE_CUSTOMER_URL}/payment-cancelled`,
   });
 
   return sendSuccess(res, { url: session.url });

@@ -4,7 +4,7 @@ import { handleValidationErrors, createError } from "../utils/validationHelper.j
 import Stripe from "stripe";
 import logger from "../libs/logger.js";
 import {
-  BASE_URL1,
+  BASE_DRIVER_URL,
   STRIPE_SECRET_KEY,
   ONBOARD_ENDPOINT_SECRET
 } from "../config/env.js";
@@ -77,8 +77,8 @@ export const createOnboardLink = asyncHandler(async (req, res) => {
     // Note: Use a specific refresh_url and return_url that matches your Flutter/React routing
     const accountLink = await stripe.accountLinks.create({
         account: stripeAccountId,
-        refresh_url: `${BASE_URL1}/account-reauth`, 
-        return_url: `${BASE_URL1}/account-details`,
+        refresh_url: `${BASE_DRIVER_URL}/account-reauth`, 
+        return_url: `${BASE_DRIVER_URL}/account-details`,
         type: 'account_onboarding',
     });
 
